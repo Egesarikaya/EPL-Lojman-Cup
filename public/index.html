@@ -26,15 +26,46 @@
         <article class="stat"><span class="stat-label">SON TAMAMLANAN HAFTA</span><span class="stat-value" id="week-count">—</span><span class="stat-foot">38 haftalık sezon</span></article>
         <article class="stat highlight"><span class="stat-label">ZİRVEDE</span><span class="stat-value leader-name" id="leader-name">—</span><span class="stat-foot" id="leader-points">Lig lideri</span></article>
       </section>
-      <nav class="section-nav" aria-label="Sayfa bölümleri"><a href="#standings" class="selected">PUAN DURUMU</a><a href="#fixtures">EŞLEŞMELER</a><a href="#luck">ŞANS TERAZİSİ</a><a href="#duels">EZELİ REKABET</a><a href="#awards">ROZETLER VE REKORLAR</a><a href="#legend">HAFTANIN OÇ</a></nav>
+      <nav class="section-nav" aria-label="Sayfa bölümleri"><a href="#standings" class="selected">PUAN DURUMU</a><a href="#fixtures">EŞLEŞMELER</a><a href="#luck">ŞANS TERAZİSİ</a><a href="#duels">EZELİ REKABET</a><a href="#awards">ROZETLER VE REKORLAR</a><a href="#betting">BETTING ARENA</a><a href="#legend">HAFTANIN OÇ</a></nav>
       <div id="message" role="status" aria-live="polite" class="loading"><span class="spinner"></span> EPL Lojman CUP verileri yükleniyor...</div>
       <section class="content-section" id="standings"><div class="section-heading"><div><span class="section-kicker">01 / PUAN TABLOSU</span><h2>Kim ne durumda?</h2><p>Resmî H2H puan sıralaması ve sezon istatistikleri.</p></div><span class="section-tag">H2H LEAGUE</span></div><div class="panel table-panel"><div class="table-scroll"><table id="standings-table"><thead><tr><th>#</th><th>TAKIM</th><th>O</th><th>G</th><th>B</th><th>M</th><th>FPL PUANI</th><th>H2H PUANI</th><th>FORM</th></tr></thead><tbody><tr><td colspan="9" class="table-empty">Veriler yükleniyor...</td></tr></tbody></table></div></div><p class="tiny-note">* H2H puanı: galibiyet 3, beraberlik 1. FPL puanı, haftalık Fantasy skorlarının toplamıdır.</p></section>
       <section class="content-section" id="fixtures"><div class="section-heading"><div><span class="section-kicker">02 / FİKSTÜR VE SONUÇLAR</span><h2>Haftanın hesaplaşması.</h2><p>Gerçek eşleşmeler ve maç skorları. Sezonun tüm haftalarını gez.</p></div><div class="week-controls"><button id="prev-week" aria-label="Önceki hafta" type="button">‹</button><select id="week-select" aria-label="Hafta seç"></select><button id="next-week" aria-label="Sonraki hafta" type="button">›</button></div></div><div id="fixture-list" class="fixture-grid"><div class="panel placeholder">Veriler yükleniyor...</div></div></section>
       <section class="content-section" id="luck"><div class="section-heading"><div><span class="section-kicker">03 / ALTERNATİF EVREN</span><h2>Şans mı, kalite mi?</h2><p>Her takımın her haftaki skoru, o hafta diğer bütün takımlara karşı oynasaydı ne olurdu?</p></div><span class="section-tag lime">xPTS ANALİZİ</span></div><div class="panel table-panel"><div class="table-scroll"><table id="luck-table"><thead><tr><th>#</th><th>TAKIM</th><th>GERÇEK H2H</th><th>BEKLENEN H2H (xPTS)</th><th>FİKSTÜR ŞANSI</th></tr></thead><tbody><tr><td colspan="5" class="table-empty">Veriler yükleniyor...</td></tr></tbody></table></div></div><p class="tiny-note">xPts: her tamamlanan haftada takımın, diğer bütün takımlara karşı alacağı H2H puanının ortalaması; sezon boyunca toplanır. Şans farkı = gerçek H2H puanı − xPts. Bu bir gelecek tahmini değil, fikstür etkisi ölçüsüdür.</p></section>
       <section class="content-section" id="duels"><div class="section-heading"><div><span class="section-kicker">04 / İKİLİ REKABET</span><h2>Hesabı kapatalım.</h2><p>İki takımı seç, geçmiş eşleşmeleri ve toplam skorları karşılaştır.</p></div></div><div class="panel duel-panel"><div class="duel-selects"><label>EV SAHİBİ<select id="team-a" aria-label="İlk takım"></select></label><span class="versus">VS</span><label>DEPLASMAN<select id="team-b" aria-label="İkinci takım"></select></label></div><div id="duel-result" class="duel-result">Veriler yükleniyor...</div></div></section>
       <section class="content-section" id="awards"><div class="section-heading"><div><span class="section-kicker">05 / ROZETLER VE REKORLAR</span><h2>Rozetler ve Rekorlar.</h2><p>16 farklı kategoride, gerçek maç verilerinden hesaplanan ilk üç takım veya performans.</p></div></div><div class="award-grid" id="award-list"><div class="panel placeholder">Veriler yükleniyor...</div></div></section>
+      <section class="content-section" id="betting" aria-labelledby="betting-heading">
+        <div class="section-heading"><div><span class="section-kicker">06 / SANAL BAHİS LİGİ</span><h2 id="betting-heading">Lojman Betting Arena.</h2><p>Arkadaşına güvenmezsin, istatistiğe güvenirsin. Gerçek para yok; sadece Lojman Coin var.</p></div><span class="section-tag lime">1000 LC İLE BAŞLA</span></div>
+        <div id="betting-status" class="betting-banner">Arena yükleniyor...</div>
+        <div class="betting-layout">
+          <div class="betting-main">
+            <article class="panel betting-auth" id="betting-auth">
+              <div class="betting-panel-head"><div><span class="section-kicker">MENAJER HESABI</span><h3>Takımına giriş yap.</h3></div><span class="mini-chip">SADECE LİG ÜYELERİ</span></div>
+              <div id="betting-loggedin" class="hidden"></div>
+              <div id="betting-login-fields">
+                <label>TAKIMIN<select id="betting-team"><option value="">Takım seç</option></select></label>
+                <label>ŞİFREN (EN AZ 8 KARAKTER)<input type="password" id="betting-pin" minlength="8" autocomplete="current-password" placeholder="Takım şifren" /></label>
+                <label id="betting-invite-wrap" class="hidden">LİG DAVET KODU<input type="password" id="betting-invite" autocomplete="off" placeholder="Lig yöneticisinin verdiği kod" /></label>
+                <div class="betting-auth-actions"><button type="button" class="primary-button" id="betting-login">Giriş yap</button><button type="button" class="secondary-button" id="betting-register-toggle">İlk kez geliyorum</button></div>
+                <p class="tiny-note" id="betting-auth-hint">Her takım kendi şifresiyle giriş yapar. Kayıt için lig davet kodu gerekir.</p>
+              </div>
+            </article>
+            <article class="panel betting-ticket">
+              <div class="betting-panel-head"><div><span class="section-kicker" id="betting-week">GÜNCEL GAMEWEEK</span><h3>Kuponunu oluştur.</h3></div><span class="mini-chip" id="betting-deadline">—</span></div>
+              <div class="betting-rules-strip"><span id="betting-remaining">HAFTADA 2 KUPON</span><span id="betting-budget">Haftalık toplam 250 LC</span></div>
+              <p class="betting-intro">Her maçtan 1 / X / 2 seç. İstersen tek maç, istersen o haftanın tüm eşleşmeleriyle kombine yap. Aynı maçın tahminini değiştirmek için başka oranı seç; kaldırmak için seçili orana tekrar bas.</p>
+              <div id="betting-fixtures" class="betting-games"><p class="betting-placeholder">Eşleşmeler yükleniyor...</p></div>
+              <div class="betting-choice-summary"><span id="betting-selection-count">0 maç seçildi</span><button id="betting-reset" class="betting-clear" type="button">Seçimi temizle</button><span>Toplam oran <strong id="betting-total-odds">—</strong></span></div>
+              <div class="betting-slip"><div><div class="slip-kicker">SANAL MİKTAR</div><label for="betting-stake" class="sr-only">Sanal miktar</label><select id="betting-stake"><option value="20">20 LC</option><option value="30">30 LC</option><option value="40">40 LC</option><option value="50">50 LC</option><option value="60">60 LC</option><option value="70">70 LC</option><option value="80">80 LC</option><option value="90">90 LC</option><option value="100" selected>100 LC</option><option value="110">110 LC</option><option value="120">120 LC</option><option value="130">130 LC</option><option value="140">140 LC</option><option value="150">150 LC</option></select></div><div class="slip-pay"><span>Olası toplam ödeme</span><strong id="betting-payout">—</strong></div><button class="primary-button" type="button" id="betting-place" disabled>Kuponu kaydet ↗</button></div>
+              <p id="betting-slip-note" class="betting-hint" role="status">Bir veya daha fazla tahmin seç.</p>
+              <p class="tiny-note">Haftada 2 kupon; her kupon 20–150 LC, toplam haftalık 250 LC. Her Gameweek başladığında +100 LC sanal destek. Kuponlar hafta başlangıcında kilitlenir, sonradan değiştirilemez. Gerçek para veya maddi ödül yoktur.</p>
+              <div id="betting-mybets" class="betting-mybets"></div>
+            </article>
+          </div>
+          <aside class="betting-side"><article class="panel betting-leaders"><div class="betting-panel-head"><div><span class="section-kicker">SANAL SERVET TABLOSU</span><h3>Lojman Coin liderleri.</h3></div><span class="mini-chip">LC</span></div><div id="betting-leaderboard" class="betting-board"><p class="betting-placeholder">Liderlik tablosu yükleniyor...</p></div></article><article class="panel betting-leaders"><div class="betting-panel-head"><div><span class="section-kicker">LİGİN SON KUPONLARI</span><h3>Millet ne oynamış?</h3></div></div><div id="betting-community" class="betting-community"><p class="betting-placeholder">Kuponlar yükleniyor...</p></div></article></aside>
+        </div>
+      </section>
       <section class="content-section" id="legend" aria-labelledby="legend-heading">
-        <div class="section-heading"><div><span class="section-kicker">06 / LİGİN DEĞİŞMEZ GELENEĞİ</span><h2 id="legend-heading">Haftanın Orospu Çocuğu.</h2><p>Bu bölümde puanlara, galibiyetlere veya fikstüre bakılmıyor.</p></div><span class="section-tag lime">HER HAFTA AYNI</span></div>
+        <div class="section-heading"><div><span class="section-kicker">07 / LİGİN DEĞİŞMEZ GELENEĞİ</span><h2 id="legend-heading">Haftanın Orospu Çocuğu.</h2><p>Bu bölümde puanlara, galibiyetlere veya fikstüre bakılmıyor.</p></div><span class="section-tag lime">HER HAFTA AYNI</span></div>
         <article class="legend-panel panel">
           <div class="legend-heading"><span class="legend-trophy" aria-hidden="true">🏆</span><span class="legend-label">TARTIŞMASIZ BİRİNCİ · TEK ADAY</span></div>
           <div class="legend-person">Anıl Özdemir</div>
@@ -46,5 +77,6 @@
     </main>
   </div>
   <script src="./app.js" defer></script>
+  <script src="./betting.js" defer></script>
 </body>
 </html>

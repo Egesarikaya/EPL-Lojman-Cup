@@ -1,0 +1,10 @@
+{
+  "name": "epl-lojman-cup",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Virtual-only Lojman Cup Draft H2H dashboard",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}

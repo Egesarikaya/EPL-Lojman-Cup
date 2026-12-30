@@ -1,56 +1,67 @@
-# EPL Lojman CUP — FPL Draft H2H Analytics
+# EPL Lojman CUP · V6
 
-**League ID:** 29786  
-**Source:** https://draft.premierleague.com/api/league/29786/details
+FPL Draft H2H lig analizi ve sanal **Lojman Betting Arena**.
 
-A mobile-friendly Turkish-language fantasy league dashboard for the EPL Lojman CUP.
-It fetches official FPL Draft league data via a read-only Netlify Function,
-which avoids cross-origin (CORS) requests from the browser.
+- FPL Draft League ID: **29786**
+- Kaynak: https://draft.premierleague.com/api/league/29786/details
+- Gerçek para, para yatırma/çekme, kazanılan LC'yi nakde dönüştürme veya maddi ödül **yoktur**.
 
-## Features
+## V6 — Kesinleşen kupon kuralları
 
-- Live official H2H rankings and gameweek results
-- Win/draw/loss totals and last-five form
-- 38-week match browser
-- **xPts (all-play expected H2H points)**, fixture luck and xRank insights
-- Head-to-head manager comparisons
-- Fun stat-driven awards
-- Mobile-responsive layout
+| Kural | Değer |
+|---|---|
+| Başlangıç bakiyesi | 1.000 LC |
+| Gameweek başına sanal destek | +100 LC (hesaba katıldıktan sonraki yeni haftalarda) |
+| Kupon hakkı | Gameweek başına **2** |
+| Kupondaki maç sayısı | **1'den o haftanın mevcut H2H eşleşme sayısına kadar**; ayrı tek maç/kombine modu yok |
+| Minimum kupon | 20 LC |
+| Maksimum kupon | 150 LC |
+| Artış | 10 LC |
+| Haftalık toplam bahis | En fazla **250 LC** |
+| Aynı maç | Farklı kuponlarda olabilir, tek kuponda bir kez |
+| Oran hesabı | Kupona eklenmiş tüm seçimlerin oranları çarpılır; sunucu kaydederken oranı sabitler |
+| Kazanç | Bütün seçimler doğruysa yatırılan LC dahil toplam geri dönüş |
+| Kupon kapanışı | Resmî Gameweek deadline'ı (sunucu saatine göre) |
+| Ödeme | FPL Draft tüm seçimlerin resmî sonuçlarını `finished=true` gösterdiğinde otomatik hesaplanır |
+| Ödeme tavanı | Yok; çok büyük sayıların hesabı BigInt ile yapılır |
 
-## Deploy to Netlify (recommended)
+Kuponlar kaydedildikten sonra değiştirilemez ve iptal edilemez. Beraberlik `X` olarak görünür. Oranlar FPL Draft'ın resmî bahis oranları **değildir**; daha önceki Fantasy puanlarından eğlence amaçlı hesaplanan olasılık puanlarıdır.
 
-1. Extract the ZIP and upload all extracted files as a **GitHub repository**.
-2. In [Netlify](https://app.netlify.com), choose **Add new project → Import an existing project**, select the repository.
-3. Publish directory: `public`; functions directory: `netlify/functions` (both read from `netlify.toml`). No build command or environment variables needed.
-4. Deploy. Netlify will host both the static site and its server-side function.
+## Kurulum / güncelleme
 
-**Important:** Drag-and-drop deployment of just the `public` folder will not deploy the API proxy function. Use Git-based deployment or the Netlify CLI.
+1. ZIP arşivini **çıkar**. `fpl-mini-league` klasörünün *içindeki* tüm dosya ve klasörleri mevcut GitHub repository köküne yükle; mevcut dosyaları aynı yollarıyla **değiştir**.
+2. `netlify.toml` proje kökünde olmalı. Netlify GitHub'a bağlıysa commit sonrasında deploy otomatik gerçekleşir.
+3. `Netlify → Project configuration → Environment variables` bölümünde şu iki değerin var olduğunu kontrol et:
+   - `LOJMAN_BET_INVITE`: yalnız ligdekilerle paylaşacağın davet kodu.
+   - `LOJMAN_BET_SECRET`: en az 32 karakterlik rastgele gizli imzalama anahtarı; kimseyle paylaşma.
+4. `Site visibility`/`Visitor access` ayarının **Public** olduğundan emin ol.
+5. Yayına aldıktan sonra iki ayrı tarayıcıdan kupon kaydını, haftalık bakiyeleri ve yeniden deploy sonrası kalıcılığı kontrol et.
 
-## Test locally
+### Netlify derleme ayarları
 
-Install the Netlify CLI (`npm install -g netlify-cli`) and run `netlify dev` in the project directory. The function calls the live FPL Draft API.
+- Build command: boş
+- Publish directory: `public`
+- Functions directory: `netlify/functions`
+- Node.js 18+ / `@netlify/blobs` bağımlılığı `package.json` içinde.
 
-## Data and scoring
+## Önceki V5 verileri
 
-The Netlify Function fetches `league/{id}/details` and forwards only league name,
-team names, official standings and H2H matches. No passwords, login tokens, or other credentials are used.
+V6 aynı `lojman-bets-v1` Netlify Blobs saklama alanını kullanır. V5'ten kalan `user:{id}` hesapları / şifreleri değişmez. V5 `bet:{id}:{gw}` anahtarlarındaki eski kuponlar hesap sahibinin V6'ya ilk girişinde yeni cüzdana kopyalanır; diğer kullanıcıların tablo görüntüsünde eski kuponlar migrasyon öncesinde de gözükür.
 
-- H2H win: 3 league points; tie: 1; loss: 0.
-- xPts = for each completed gameweek, the average H2H points earned against **all other** participating teams in the same week; summed over finished weeks.
-- Fixture luck = real official H2H points minus xPts (positive = benefited relative to all-play expectation).
+**Uyarı:** Verilerin korunması için siteyi aynı Netlify projesinde güncelle. Yeni Netlify sitesi açarsan eski Blobs verileri taşınmaz. Doğrudan `public` klasörünü drag-and-drop ile yayınlamak Netlify Functions dağıtmaz.
 
-*This is an unofficial, noncommercial fan project. The underlying FPL Draft API is undocumented and may change.*
+## Bölümler
 
-## Lig içi şaka kartı
+1. Puan durumu
+2. Haftalık eşleşmeler ve sonuçlar
+3. Şans Terazisi (xPts)
+4. Ezeli Rekabet
+5. Rozetler ve Rekorlar (16 kategoride ilk 3)
+6. Lojman Betting Arena
+7. Haftanın Orospu Çocuğu (sabit: Anıl Özdemir — Uçankuşlarmartılar)
 
-Ana sayfada “Haftanın OÇ” bölümünde her zaman ve yalnızca **Anıl Özdemir — Uçankuşlarmartılar** gösterilir. Bilerek sabittir; Draft API verilerine göre değişmez. Bu kart istatistiksel bir sıralama değildir.
+## Sınırlamalar
 
+FPL Draft API'si belgelenmiş/güvenceli bir uygulama sözleşmesi sunmadığından alanların zamanla değişmesi verilerin güncellenmesini engelleyebilir. Netlify Blobs tek anahtar düzeyinde ETag'li koşullu yazma ile aynı menajerin eşzamanlı kuponlarını denetler; uygulama küçük bir arkadaş grubuna göre geliştirilmiştir. Netlify dağıtımındaki gerçek API erişimini ve veritabanını canlı ortamda ayrıca doğrulamak gerekir.
 
-## Sürüm 3 – Rozetler ve Rekorlar
-
-- Menü ve bölüm adı **Rozetler ve Rekorlar** olarak değiştirildi.
-- 16 ayrı kategorinin **her birinde ilk 3** gerçek maç sonucuyla sıralanır (mevcut kategori için yeterli veri yoksa uyarı gösterilir).
-- Haftalık skor rekorlarında aynı takım farklı haftalarda birden fazla sıra alabilir.
-- "Şampiyon Katanı" geçmiş haftanın gerçek maç öncesi puan tablosunu kullanır; "Ezeli Derbi" karşılaşılan maç sayısına ve ortalama farka bakar.
-- **Haftanın Orospu Çocuğu** ayrı ve tek adaylı sabit şaka kartı olarak kalır: Anıl Özdemir / Uçankuşlarmartılar.
-- Güncelleme: GitHub'da `public/app.js`, `public/index.html`, `public/styles.css` dosyalarının üzerine yenilerini yükle ve Commit yap. Netlify GitHub'ı bağlıysa otomatik yeniden yayımlar.
+Bu bir taraftar projesidir; Premier League ile ilişkili değildir.

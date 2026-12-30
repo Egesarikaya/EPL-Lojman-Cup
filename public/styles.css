@@ -32,3 +32,65 @@
 .record-empty{border-top:1px solid #293641;padding:15px 0;color:#9ca9b2;font-size:12px}
 @media(max-width:850px){.award-grid{grid-template-columns:1fr}}
 @media(max-width:690px){.award-record{padding:19px 17px}.record-value{font-size:11px}.record-info strong{font-size:12px}}
+
+/* V5 – Lojman Betting Arena, virtual coins only. */
+.betting-banner{border:1px solid #456344;background:#1a3024;color:#d4f8c3;padding:14px 17px;border-radius:9px;margin-bottom:15px;font-size:12px;line-height:1.5}
+.betting-error{background:#2e1d24;border-color:#784354;color:#ffd6d6}
+.betting-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:14px;align-items:start}
+.betting-main{display:grid;gap:14px;min-width:0}
+.betting-auth,.betting-ticket,.betting-leaders{padding:24px;min-width:0}
+.betting-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.betting-panel-head h3{font-family:'Space Grotesk',sans-serif;font-size:25px;letter-spacing:-.045em;margin:7px 0 0}
+.mini-chip{border:1px solid #395640;color:#c8ff55;border-radius:20px;padding:8px 10px;font-size:10px;letter-spacing:.03em;font-weight:800;text-align:center}
+.betting-auth label{display:block;color:#8797a4;font-size:10px;letter-spacing:.1em;font-weight:800;margin-bottom:15px}
+.betting-auth input,.betting-auth select,.betting-slip select{display:block;margin-top:9px;width:100%;padding:13px;background:#0c161e;border:1px solid #394b55;border-radius:8px;color:#f2f6f9;font-size:13px}
+.betting-auth-actions{display:flex;gap:10px;flex-wrap:wrap}.betting-auth-actions .primary-button{border:0}
+.betting-identity{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:800;color:#e4eae3;margin:0 0 18px}
+.betting-identity strong{font-family:'Space Grotesk';font-size:23px;color:#c8ff55}
+.betting-game{background:#101922;border:1px solid #2d3c47;border-radius:9px;padding:16px;margin-bottom:9px}
+.betting-game-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;font-size:13px;line-height:1.5;margin-bottom:14px}
+.betting-game-teams strong:last-child{text-align:right}.betting-game-teams span{font-weight:800;color:#6c8c77;font-size:11px}
+.betting-odds{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.betting-odd{background:#1c2c33;color:#dbe9da;padding:11px;border:1px solid #35504b;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.betting-odd small{font-size:10px;color:#b4c6c2}.betting-odd b{font-size:16px;font-family:'Space Grotesk'}
+.betting-odd.active{border-color:#c8ff55;background:#2b4430;color:#eaffc9}.betting-odd:disabled{opacity:.55;cursor:not-allowed}
+.betting-slip{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:end;border-top:1px solid #35434a;margin-top:22px;padding-top:20px}
+.slip-kicker,.slip-pay span{font-size:10px;color:#92a7b4;letter-spacing:.06em;font-weight:800}.betting-slip select{margin-top:8px}
+.slip-pay{display:flex;flex-direction:column;gap:8px}.slip-pay strong{font-size:22px;color:#c8ff55;font-family:'Space Grotesk'}
+.betting-slip button{border:0;white-space:nowrap}.betting-slip button:disabled{opacity:.45;cursor:not-allowed}
+.betting-rank{display:flex;align-items:center;gap:11px;padding:15px 0;border-bottom:1px solid #293743}
+.betting-rank-number{width:27px;text-align:center;color:#a1b0ba;font-size:17px}.betting-rank-name{min-width:0;flex:1}
+.betting-rank-name strong{color:#f0f6f1;font-size:12px;display:block;overflow-wrap:anywhere}
+.betting-rank-name small{display:block;font-size:10px;color:#758c9b;margin-top:5px}
+.betting-rank-coins{text-align:right;display:flex;flex-direction:column;gap:2px}.betting-rank-coins b{font-family:'Space Grotesk';font-size:18px;color:#c8ff55}.betting-rank-coins small{font-size:9px;color:#9cacaf;font-weight:800}
+.betting-mybets h4{margin:26px 0 10px;color:#ecf6e4}.betting-mybet{border-top:1px solid #293743;padding:13px 0;display:flex;gap:12px;justify-content:space-between;align-items:center;font-size:12px}
+.betting-mybet small{color:#91a6ad;display:inline-block;margin-top:6px}.betting-mybet strong{color:#cbf98a;white-space:nowrap}
+.betting-placeholder{font-size:13px;color:#93a5af;line-height:1.7;margin:0}
+.sr-only{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(max-width:960px){.betting-layout{grid-template-columns:1fr}.betting-leaders{order:2}}
+@media(max-width:690px){.betting-auth,.betting-ticket,.betting-leaders{padding:18px}.betting-slip{grid-template-columns:1fr 1fr}.betting-slip button{grid-column:1/-1;justify-content:center}.betting-panel-head h3{font-size:21px}.betting-game-teams{font-size:11px}}
+
+/* V6: unrestricted match count in two virtual tickets per gameweek. */
+.betting-side{display:grid;gap:14px;min-width:0}
+.betting-rules-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:15px;padding:12px 13px;background:#1b3029;border:1px solid #45664d;border-radius:9px;font-size:11px;font-weight:800;color:#c9efab}
+.betting-intro{font-size:12px;line-height:1.6;color:#97aab0;margin:0 0 18px}
+.betting-choice-summary{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:12px;color:#d6e5dd}
+.betting-choice-summary strong{color:#c8ff55;font-size:17px}
+.betting-clear{font-size:11px;color:#a5c09e;padding:7px 10px;background:#1b282f;border:1px solid #3c4a4a;border-radius:8px}
+.betting-clear:disabled{opacity:.4}
+.betting-hint{font-size:11px;color:#bdd0a7;line-height:1.5;margin:9px 0 0}
+.betting-mini-balance{font-size:11px;color:#8ca99d;margin:-6px 0 14px}
+.betting-ticket-history{border-top:1px solid #293743;padding:14px 0}
+.betting-history-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#e5eee5;font-size:11px}
+.betting-history-head strong{font-size:12px}
+.betting-history-head small{display:block;color:#93a6ae;margin-top:5px}
+.betting-history-head>.is-win{color:#c8ff55}
+.betting-leg-list{display:grid;gap:5px;margin-top:9px}
+.betting-leg{display:flex;gap:5px;justify-content:space-between;color:#94a8ae;font-size:10px;overflow-wrap:anywhere}
+.betting-leg b{color:#c8ff55}
+.betting-leg small{color:#a5abb6}
+.betting-community{max-height:660px;overflow-y:auto}
+.betting-odd{cursor:pointer}
+.betting-odd.active{box-shadow:0 0 0 1px #a0c851}
+@media(max-width:960px){.betting-side{order:2}}
+@media(max-width:690px){.betting-rules-strip{font-size:10px}.betting-choice-summary{font-size:11px}.betting-slip{grid-template-columns:1fr 1fr}.betting-ticket-history{padding:10px 0}}
