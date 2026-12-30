@@ -44,3 +44,13 @@ team names, official standings and H2H matches. No passwords, login tokens, or o
 ## Lig içi şaka kartı
 
 Ana sayfada “Haftanın OÇ” bölümünde her zaman ve yalnızca **Anıl Özdemir — Uçankuşlarmartılar** gösterilir. Bilerek sabittir; Draft API verilerine göre değişmez. Bu kart istatistiksel bir sıralama değildir.
+
+
+## Sürüm 3 – Rozetler ve Rekorlar
+
+- Menü ve bölüm adı **Rozetler ve Rekorlar** olarak değiştirildi.
+- 16 ayrı kategorinin **her birinde ilk 3** gerçek maç sonucuyla sıralanır (mevcut kategori için yeterli veri yoksa uyarı gösterilir).
+- Haftalık skor rekorlarında aynı takım farklı haftalarda birden fazla sıra alabilir.
+- "Şampiyon Katanı" geçmiş haftanın gerçek maç öncesi puan tablosunu kullanır; "Ezeli Derbi" karşılaşılan maç sayısına ve ortalama farka bakar.
+- **Haftanın Orospu Çocuğu** ayrı ve tek adaylı sabit şaka kartı olarak kalır: Anıl Özdemir / Uçankuşlarmartılar.
+- Güncelleme: GitHub'da `public/app.js`, `public/index.html`, `public/styles.css` dosyalarının üzerine yenilerini yükle ve Commit yap. Netlify GitHub'ı bağlıysa otomatik yeniden yayımlar.

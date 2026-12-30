@@ -14,3 +14,21 @@
 .legend-quote{color:#bccabd;font-size:15px;line-height:1.6;margin:20px 0 18px;position:relative;z-index:1;}
 .legend-disclaimer{font-size:11px;color:#8a9f91;position:relative;z-index:1;}
 @media(max-width:690px){.legend-panel{padding:25px 22px}.legend-panel:after{font-size:110px}.legend-quote{font-size:13px}}
+
+/* V3: Three podium positions inside every records category. */
+.award-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.award-record{padding:22px 22px 17px;min-width:0;display:flex;flex-direction:column}
+.record-heading{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.record-icon{font-size:24px;line-height:1.2}
+.record-heading h3{margin:0;color:#d5ff87;font-size:13px;line-height:1.4;letter-spacing:.065em;font-weight:800}
+.record-description{font-size:12px;color:#96a8b5;line-height:1.55;margin:0 0 18px;min-height:36px}
+.record-rows{padding:0;list-style:none;margin:auto 0 0;display:flex;flex-direction:column;gap:0}
+.record-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #293641;min-width:0}
+.record-medal{font-size:22px;line-height:1;flex:none}
+.record-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+.record-info strong{font-size:13px;color:#f1f5f7;overflow-wrap:anywhere;line-height:1.35}
+.record-info small{font-size:10px;color:#82929e;line-height:1.3;overflow-wrap:anywhere}
+.record-value{font-size:12px;text-align:right;color:#cfff75;font-weight:800;max-width:42%;overflow-wrap:anywhere;line-height:1.4}
+.record-empty{border-top:1px solid #293641;padding:15px 0;color:#9ca9b2;font-size:12px}
+@media(max-width:850px){.award-grid{grid-template-columns:1fr}}
+@media(max-width:690px){.award-record{padding:19px 17px}.record-value{font-size:11px}.record-info strong{font-size:12px}}
