@@ -64,4 +64,4 @@ V6 aynı `lojman-bets-v1` Netlify Blobs saklama alanını kullanır. V5'ten kala
 
 FPL Draft API'si belgelenmiş/güvenceli bir uygulama sözleşmesi sunmadığından alanların zamanla değişmesi verilerin güncellenmesini engelleyebilir. Netlify Blobs tek anahtar düzeyinde ETag'li koşullu yazma ile aynı menajerin eşzamanlı kuponlarını denetler; uygulama küçük bir arkadaş grubuna göre geliştirilmiştir. Netlify dağıtımındaki gerçek API erişimini ve veritabanını canlı ortamda ayrıca doğrulamak gerekir.
 
-Bu bir taraftar projesidir; Premier League ile ilişkili değildir.
+Bu bir taraftar projesidir; Premier League ile ilişkili değildir.V6 yeniden yayınlama
